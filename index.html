@@ -267,5 +267,70 @@ function toggleL(){var e=$("skytxt");if(!e.classList.contains("full")){startLett
 lb.onclick=toggleL;$("sunhit").onclick=toggleL;
 var _s2=show;show=function(id){_s2(id);clearTimeout(st);if(id==="garden"){$("hint").style.opacity=0;st=setTimeout(startLetter,1500)}};
 </script>
+<style>
+#garden{touch-action:none}
+#fx{position:absolute;inset:0;z-index:5;pointer-events:none;overflow:hidden}
+.clouds{position:absolute;inset:0;pointer-events:none;overflow:hidden}.clouds i{position:absolute;left:0;border-radius:50%;background:radial-gradient(ellipse at 50% 55%,rgba(255,255,255,.9),rgba(255,255,255,0) 70%);filter:blur(5px);animation:drift2 linear infinite}
+@keyframes drift2{from{transform:translateX(-30vw)}to{transform:translateX(130vw)}}
+.bf{position:absolute;left:0;animation:fly linear infinite}
+@keyframes fly{0%{transform:translate(-10vw,0)}20%{transform:translate(20vw,-40px)}40%{transform:translate(45vw,20px)}60%{transform:translate(70vw,-50px)}80%{transform:translate(95vw,10px)}100%{transform:translate(115vw,-20px)}}
+.wl,.wr{transform-origin:12px 12px;animation:flap .3s ease-in-out infinite alternate}@keyframes flap{to{transform:scaleX(.2)}}
+.pt{position:absolute;width:9px;height:13px;border-radius:50% 50% 50% 50%/70% 70% 30% 30%;margin:-6px 0 0 -4px}
+#gsvg.gust .sway{animation-name:swayG;animation-duration:1.3s}@keyframes swayG{from{transform:rotate(-8deg)}to{transform:rotate(8deg)}}
+.tint{position:absolute;inset:0;pointer-events:none;opacity:0;background:linear-gradient(rgba(255,110,60,.32),rgba(120,60,120,.28))}
+.ff{position:absolute;left:0;right:0;bottom:0;height:45%;opacity:0;transition:opacity .5s}
+.ff i{position:absolute;width:5px;height:5px;border-radius:50%;background:#fff6a8;box-shadow:0 0 8px 3px rgba(255,240,120,.8);animation:ffl 6s ease-in-out infinite alternate}
+@keyframes ffl{0%{transform:translate(0,0);opacity:.2}50%{opacity:1}100%{transform:translate(24px,-34px);opacity:.3}}
+.tod{position:absolute;z-index:8;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 16px);transform:translateX(-50%);display:flex;align-items:center;gap:12px;padding:4px 18px;border-radius:999px;width:min(86vw,360px);background:rgba(251,248,239,.72);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#3A4330;font:italic 1.05rem var(--serif)}
+.tod input{flex:1;height:44px;accent-color:#66743A}
+#bub{position:absolute;z-index:7;left:50%;top:40%;transform:translate(-50%,-50%) scale(.92);max-width:84vw;padding:14px 26px;border-radius:28px;background:rgba(30,16,56,.42);border:1px solid rgba(255,190,140,.45);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#ffe2c8;font:1.5rem/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;text-align:center;text-shadow:0 0 14px rgba(255,160,100,.7);box-shadow:0 0 30px rgba(255,120,80,.25);opacity:0;pointer-events:none;transition:opacity .9s,transform .9s}
+#bub.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+</style>
+<script>
+/* garden life: clouds, butterflies, petals on tap, breeze, dusk slider with fireflies */
+(function(){
+var G=$("garden"),sv=$("gsvg"),fx=document.createElement("div");fx.id="fx";
+var cl=document.createElement("div");cl.className="clouds";for(var i=0;i<4;i++){var c=document.createElement("i");c.style.cssText="top:"+(6+i*9)+"%;width:"+(120+i*40)+"px;height:"+(40+i*10)+"px;animation-duration:"+(70+i*25)+"s;animation-delay:-"+(i*23)+"s";cl.appendChild(c)}G.insertBefore(cl,sv);
+var tint=document.createElement("div");tint.className="tint";G.appendChild(tint);G.appendChild(fx);
+var BF='<svg viewBox="0 0 24 24" width="26" height="26"><g class="wl"><path d="M12 12C6 2 1 4 2 10c1 5 6 4 10 2z" fill="COL"/></g><g class="wr"><path d="M12 12C18 2 23 4 22 10c-1 5-6 4-10 2z" fill="COL"/></g><rect x="11.4" y="7" width="1.2" height="11" rx=".6" fill="#3a2a1a"/></svg>';
+for(var b=0;b<3;b++){var e=document.createElement("div");e.className="bf";e.style.cssText="animation-duration:"+(26+b*9)+"s;animation-delay:-"+(b*11)+"s;top:"+(45+b*12)+"%";e.innerHTML=BF.replace(/COL/g,["#F4A261","#7BB7E6","#E58FA0"][b]);fx.appendChild(e)}
+var ff=document.createElement("div");ff.className="ff";for(var f=0;f<14;f++){var d=document.createElement("i");d.style.cssText="left:"+(Math.random()*96)+"%;top:"+(Math.random()*90)+"%;animation-duration:"+(4+Math.random()*5)+"s;animation-delay:-"+(Math.random()*6)+"s";ff.appendChild(d)}fx.appendChild(ff);
+function burst(x,y){var cols=["#F4A6B8","#FFFFFF","#F7D774","#C9A7E0","#F28B82"],r0=fx.getBoundingClientRect();for(var i=0;i<12;i++){var p=document.createElement("i");p.className="pt";p.style.cssText="left:"+(x-r0.left)+"px;top:"+(y-r0.top)+"px;background:"+cols[i%5];fx.appendChild(p);var a=Math.random()*6.28,dd=40+Math.random()*80;p.animate([{transform:"translate(0,0) rotate(0deg)",opacity:1},{transform:"translate("+Math.cos(a)*dd+"px,"+(Math.sin(a)*dd-30)+"px) rotate("+(Math.random()*360)+"deg)",opacity:1,offset:.45},{transform:"translate("+Math.cos(a)*dd*1.2+"px,"+(Math.sin(a)*dd+110)+"px) rotate("+(Math.random()*720)+"deg)",opacity:0}],{duration:1500+Math.random()*900,easing:"ease-out"}).onfinish=(function(q){return function(){q.remove()}})(p)}}
+var gt;function gust(){sv.classList.add("gust");clearTimeout(gt);gt=setTimeout(function(){sv.classList.remove("gust")},1800)}
+G.addEventListener("pointerdown",function(ev){if(ev.target.closest("#skytxt,.back,.tod"))return;burst(ev.clientX,ev.clientY)});
+
+var T=document.createElement("div");T.className="tod";T.innerHTML='<span>Day</span><input type="range" id="tod" min="0" max="1" step=".01" value="0" aria-label="Time of day"><span>Dusk</span>';G.appendChild(T);
+var A=["#8DBBDD","#BCD9E6","#EAEBD2","#9DB87A","#4F7A33"],B=["#3b3d78","#a85a8c","#ff9a62","#6a7a44","#2f4a28"],P=[0,28,48,62,100];
+function mix(a,b,t){var o="#";for(var i=1;i<7;i+=2){var x=parseInt(a.substr(i,2),16),y=parseInt(b.substr(i,2),16);o+=("0"+Math.round(x+(y-x)*t).toString(16)).slice(-2)}return o}
+var glow=sv.querySelector('circle[r="340"]'),core=sv.querySelector('circle[r="24"]'),rays=sv.querySelector(".rays").parentNode,hit=$("sunhit");
+function upd(t){G.style.background="linear-gradient("+A.map(function(c,i){return mix(c,B[i],t)+" "+P[i]+"%"}).join(",")+")";var y=110+t*250;glow.setAttribute("cy",y);core.setAttribute("cy",y);hit.setAttribute("cy",y);rays.setAttribute("transform","translate(320 "+y+")");core.setAttribute("fill",mix("#ffffff","#ffb27a",t));tint.style.opacity=t;ff.style.opacity=t>.5?(t-.5)*2:0}
+$("tod").oninput=function(){upd(+this.value)};
+})();
+/* Midnight Drive: little phrases that appear while the song plays. Edit the list here. */
+function it(s){return s.replace(/[a-z]/g,function(c){return c==="h"?"\u210e":String.fromCodePoint(0x1D44E+c.charCodeAt(0)-97)})}
+var PH=["smile yuki","you are doing better than you think","breathe, you are safe here","take your time","i am here","you deserve soft days","be gentle with yourself","one more mile, one more song","everything will be okay","rest, then bloom"].map(it);
+(function(){var bub=document.createElement("div");bub.id="bub";$("drive").appendChild(bub);var bi=0,nx=0,was=false,bt;
+setInterval(function(){var pl=!au.paused&&$("drive").classList.contains("on");if(pl&&!was)nx=Date.now()+3500;was=pl;if(!pl){bub.classList.remove("on");return}
+ if(Date.now()>nx&&!bub.classList.contains("on")){bub.textContent=PH[bi++%PH.length];bub.classList.add("on");clearTimeout(bt);bt=setTimeout(function(){bub.classList.remove("on");nx=Date.now()+5000+Math.random()*6000},4200)}},700)})();
+</script>
+<script>
+/* soft garden breeze sound (generated in the browser, no file) */
+(function(){var wc,wg,on=true,run=false,tm;
+function build(){wc=new(window.AudioContext||window.webkitAudioContext)();var n=wc.sampleRate*3,bf=wc.createBuffer(1,n,wc.sampleRate),d=bf.getChannelData(0),b0=0,b1=0,b2=0;
+ for(var i=0;i<n;i++){var w=Math.random()*2-1;b0=.99765*b0+w*.099046;b1=.963*b1+w*.2965164;b2=.57*b2+w*1.0526913;d[i]=(b0+b1+b2+w*.1848)*.11}
+ var s=wc.createBufferSource();s.buffer=bf;s.loop=true;
+ var bp=wc.createBiquadFilter();bp.type="bandpass";bp.frequency.value=600;bp.Q.value=.5;
+ var lp=wc.createBiquadFilter();lp.type="lowpass";lp.frequency.value=1400;
+ var am=wc.createGain();am.gain.value=.65;wg=wc.createGain();wg.gain.value=0;
+ var l1=wc.createOscillator(),g1=wc.createGain();l1.frequency.value=.11;g1.gain.value=180;l1.connect(g1);g1.connect(bp.frequency);
+ var l2=wc.createOscillator(),g2=wc.createGain();l2.frequency.value=.07;g2.gain.value=.35;l2.connect(g2);g2.connect(am.gain);
+ s.connect(bp);bp.connect(lp);lp.connect(am);am.connect(wg);wg.connect(wc.destination);s.start();l1.start();l2.start()}
+function start(){return;if(!on||run)return;try{if(!wc)build();clearTimeout(tm);wc.resume();wg.gain.cancelScheduledValues(wc.currentTime);wg.gain.setValueAtTime(wg.gain.value,wc.currentTime);wg.gain.linearRampToValueAtTime(.3,wc.currentTime+3);run=true}catch(e){}}
+function stop(){if(!run)return;run=false;try{wg.gain.cancelScheduledValues(wc.currentTime);wg.gain.setValueAtTime(wg.gain.value,wc.currentTime);wg.gain.linearRampToValueAtTime(0,wc.currentTime+1.2);tm=setTimeout(function(){if(!run)wc.suspend()},1400)}catch(e){}}
+var sb=document.createElement("button");sb.className="back";sb.style.cssText="left:114px;min-width:46px;padding:0 12px;font-size:1.15rem";sb.textContent="\uD83D\uDD0A";sb.setAttribute("aria-label","Breeze sound");
+sb.onclick=function(){on=!on;sb.textContent=on?"\uD83D\uDD0A":"\uD83D\uDD07";if(on)start();else stop()};
+var _s3=show;show=function(id){_s3(id);if(id==="garden")start();else stop()};
+})();
+</script>
 </body>
 </html>
